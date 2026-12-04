@@ -1,52 +1,50 @@
 # Bus ETA Prediction
 
-This project explores how to predict bus arrival/travel times using historical trip, stop, and route data. The workflow covers data cleaning, exploratory analysis, feature engineering, classical machine learning, deep learning, and model explainability.
+Predict bus travel time between consecutive stops using historical trip data from Kandy. The project moves from exploratory analysis and cleaning through feature engineering, classical machine learning, a PyTorch model, and SHAP explanations.
 
-## Goal
+## Results
 
-Estimate bus travel time or ETA more accurately by using temporal, route, and operational features derived from raw transit data.
+LightGBM achieved the following results on the notebook's random 20% test split, with travel time measured in seconds:
 
-<!-- ## Project structure
+| Model | MAE | RMSE | R² |
+| --- | ---: | ---: | ---: |
+| LightGBM | **35.79 s** | **59.40 s** | **0.772** |
 
-- `data/raw/` — original bus data archives
-- `data/processed/` — cleaned and engineered datasets
-- `notebooks/` — analysis and modeling notebooks
-  - `01_eda.ipynb`
-  - `02_cleaning_and_visuals.ipynb`
-  - `03_feature_engineering.ipynb`
-  - `04_classical_ml.ipynb`
-  - `05_deep_learning.ipynb`
-  - `06_advanced_visuals.ipynb`
-  - `07_shap_explainability.ipynb`
-- `doc/` — project notes, architecture, and learning logs
-- `reports/figures/` — generated visual outputs
-- `scripts/` — helper scripts
-- `src/` — reusable source code
-- `task.md` — project progress tracker
+These numbers are reported in [`04_classical_ml.ipynb`](notebooks/04_classical_ml.ipynb). The engineered historical segment average is calculated before the train/test split, so treat this score as an exploratory result rather than an estimate of performance on unseen trips.
 
-## Setup
+## Figures
+
+The figures below come from the existing XGBoost visualization and SHAP workflow; they do not plot the LightGBM predictions in the table above.
+
+**Travel time by hour of day**
+
+![Box plots of segment travel time by hour of day](reports/figures/02_travel_time_by_hour.png)
+
+**Actual versus predicted travel time (XGBoost)**
+
+![Scatter plot of actual versus predicted segment travel time for XGBoost](reports/figures/03_actual_vs_predicted.png)
+
+**Feature impact on predictions (XGBoost SHAP summary)**
+
+![SHAP summary plot showing feature contributions to XGBoost travel time predictions](reports/figures/05_shap_summary.png)
+
+## Workflow
+
+1. Explore the raw trip, running time, dwell time, and stop data in [`01_eda.ipynb`](notebooks/01_eda.ipynb).
+2. Inspect and clean segment running times in [`02_cleaning_and_visuals.ipynb`](notebooks/02_cleaning_and_visuals.ipynb).
+3. Create time, route, and segment features in [`03_feature_engineering.ipynb`](notebooks/03_feature_engineering.ipynb).
+4. Train linear regression, random forest, XGBoost, and LightGBM models in [`04_classical_ml.ipynb`](notebooks/04_classical_ml.ipynb).
+5. Evaluate a PyTorch model with categorical embeddings in [`05_deep_learning.ipynb`](notebooks/05_deep_learning.ipynb).
+6. Review prediction plots and SHAP explanations in [`06_advanced_visuals.ipynb`](notebooks/06_advanced_visuals.ipynb) and [`07_shap_explainability.ipynb`](notebooks/07_shap_explainability.ipynb).
+
+## Run locally
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt lightgbm shap
+cd notebooks
+jupyter notebook
 ```
 
-## Typical workflow
-
-1. Start with the EDA and data quality checks in `notebooks/01_eda.ipynb`.
-2. Clean and visualize data in `notebooks/02_cleaning_and_visuals.ipynb`.
-3. Build engineered features in `notebooks/03_feature_engineering.ipynb`.
-4. Train baseline models in `notebooks/04_classical_ml.ipynb`.
-5. Evaluate a deep learning approach in `notebooks/05_deep_learning.ipynb`.
-6. Review advanced plots and SHAP explanations in `notebooks/06_advanced_visuals.ipynb` and `notebooks/07_shap_explainability.ipynb`.
-
-## Notes
-
-- The project includes a system-design document in `doc/system_design.md` for a production-ready ETA service.
-- Results and figures are stored in `reports/figures/` and `data/processed/`.
-- This repository is intended for research, experimentation, and demonstration of a transit ETA pipeline.
-
-## License
-
-This project is for educational and research use. -->
+The notebooks expect the source CSVs under `data/raw/archive/`. Run them in order from the `notebooks/` directory; feature engineering writes `data/processed/engineered_running_times.csv`, which the modeling and visualization steps use. The datasets are excluded from Git, while the figures above are included in this repository.
