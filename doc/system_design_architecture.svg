@@ -1,0 +1,102 @@
+<svg width="1200" height="760" viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Bus ETA system design architecture</title>
+  <desc id="desc">Architecture showing buses sending GPS data to Kafka, which is processed by Flink into Redis, then used by FastAPI and XGBoost model to serve ETA predictions. GTFS and Airflow feed the feature store and retraining pipeline.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#2f4f4f"/>
+    </marker>
+    <style>
+      .title { font: 700 30px 'Segoe UI', Arial, sans-serif; fill: #1f2937; }
+      .label { font: 600 18px 'Segoe UI', Arial, sans-serif; fill: #1f2937; }
+      .small { font: 500 14px 'Segoe UI', Arial, sans-serif; fill: #374151; }
+      .box { fill: #f8fafc; stroke: #2f4f4f; stroke-width: 2; rx: 16; }
+      .box-blue { fill: #e0f2fe; stroke: #0284c7; stroke-width: 2; rx: 16; }
+      .box-green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2; rx: 16; }
+      .box-amber { fill: #fef3c7; stroke: #d97706; stroke-width: 2; rx: 16; }
+      .box-purple { fill: #f3e8ff; stroke: #7c3aed; stroke-width: 2; rx: 16; }
+      .box-red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2; rx: 16; }
+      .arrow { stroke: #2f4f4f; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="52" text-anchor="middle" class="title">Bus ETA System Design Architecture</text>
+
+  <!-- Buses -->
+  <rect x="60" y="120" width="170" height="90" class="box-blue"/>
+  <text x="145" y="155" text-anchor="middle" class="label">Bus GPS Devices</text>
+  <text x="145" y="178" text-anchor="middle" class="small">1,000 buses</text>
+
+  <!-- Kafka -->
+  <rect x="320" y="120" width="180" height="90" class="box"/>
+  <text x="410" y="155" text-anchor="middle" class="label">Apache Kafka</text>
+  <text x="410" y="178" text-anchor="middle" class="small">Raw GPS stream</text>
+
+  <!-- Flink -->
+  <rect x="590" y="120" width="180" height="90" class="box-green"/>
+  <text x="680" y="155" text-anchor="middle" class="label">Apache Flink</text>
+  <text x="680" y="178" text-anchor="middle" class="small">Segment logic</text>
+
+  <!-- Redis -->
+  <rect x="860" y="120" width="220" height="90" class="box-purple"/>
+  <text x="970" y="155" text-anchor="middle" class="label">Redis Feature Store</text>
+  <text x="970" y="178" text-anchor="middle" class="small">segment_id + averages</text>
+
+  <!-- User App -->
+  <rect x="210" y="320" width="170" height="90" class="box-amber"/>
+  <text x="295" y="355" text-anchor="middle" class="label">User App</text>
+  <text x="295" y="378" text-anchor="middle" class="small">ETA requests</text>
+
+  <!-- FastAPI -->
+  <rect x="470" y="320" width="180" height="90" class="box"/>
+  <text x="560" y="355" text-anchor="middle" class="label">FastAPI</text>
+  <text x="560" y="378" text-anchor="middle" class="small">Serving API</text>
+
+  <!-- Model -->
+  <rect x="760" y="320" width="220" height="90" class="box-red"/>
+  <text x="870" y="355" text-anchor="middle" class="label">XGBoost Model Server</text>
+  <text x="870" y="378" text-anchor="middle" class="small">Predict ETA</text>
+
+  <!-- GTFS -->
+  <rect x="770" y="500" width="210" height="90" class="box-amber"/>
+  <text x="875" y="535" text-anchor="middle" class="label">GTFS Schedule</text>
+  <text x="875" y="558" text-anchor="middle" class="small">Fallback / static source</text>
+
+  <!-- Data Lake -->
+  <rect x="150" y="500" width="210" height="90" class="box"/>
+  <text x="255" y="535" text-anchor="middle" class="label">Data Lake S3</text>
+  <text x="255" y="558" text-anchor="middle" class="small">Archived logs</text>
+
+  <!-- Airflow -->
+  <rect x="420" y="500" width="210" height="90" class="box-green"/>
+  <text x="525" y="535" text-anchor="middle" class="label">Airflow Retraining</text>
+  <text x="525" y="558" text-anchor="middle" class="small">Refresh weights</text>
+
+  <!-- arrows -->
+  <path d="M230 165 L320 165" class="arrow"/>
+  <path d="M500 165 L590 165" class="arrow"/>
+  <path d="M770 165 L860 165" class="arrow"/>
+
+  <path d="M410 210 L410 260 L560 260 L560 320" class="arrow"/>
+  <path d="M560 410 L560 470" class="arrow"/>
+  <path d="M650 365 L760 365" class="arrow"/>
+  <path d="M870 410 L870 500" class="arrow"/>
+
+  <path d="M970 210 L970 260 L875 260 L875 320" class="arrow"/>
+  <path d="M840 210 L840 260 L530 260 L530 320" class="arrow"/>
+
+  <path d="M380 365 L470 365" class="arrow"/>
+  <path d="M530 590 L530 640 L255 640 L255 590" class="arrow"/>
+  <path d="M255 500 L255 430 L470 430" class="arrow"/>
+  <path d="M875 590 L875 640 L560 640" class="arrow"/>
+  <path d="M770 545 L630 545" class="arrow"/>
+
+  <text x="260" y="270" class="small">Raw GPS</text>
+  <text x="620" y="240" class="small">Calculates segment</text>
+  <text x="815" y="240" class="small">Returns features</text>
+  <text x="665" y="392" class="small">Fetches features</text>
+  <text x="675" y="340" class="small">ETA response</text>
+  <text x="320" y="440" class="small">HTTP GET</text>
+  <text x="465" y="620" class="small">Archived logs</text>
+  <text x="635" y="610" class="small">Pushes new weights</text>
+</svg>

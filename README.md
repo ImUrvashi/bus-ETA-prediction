@@ -12,15 +12,6 @@ LightGBM achieved the following results on the notebook's random 20% test split,
 
 These numbers are reported in [`04_classical_ml.ipynb`](notebooks/04_classical_ml.ipynb). The engineered historical segment average is calculated before the train/test split, so treat this score as an exploratory result rather than an estimate of performance on unseen trips.
 
-## Figures
-
-View the existing plots directly:
-
-- [Travel time by hour of day](reports/figures/02_travel_time_by_hour.png)
-- [Actual versus predicted travel time (XGBoost)](reports/figures/03_actual_vs_predicted.png)
-- [Feature impact on predictions (XGBoost SHAP summary)](reports/figures/05_shap_summary.png)
-
-The prediction and SHAP plots use XGBoost, while the results in the table above are for LightGBM.
 
 ## Workflow
 
