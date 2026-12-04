@@ -18,15 +18,15 @@ The figures below come from the existing XGBoost visualization and SHAP workflow
 
 **Travel time by hour of day**
 
-![Box plots of segment travel time by hour of day](reports/figures/02_travel_time_by_hour.png)
+<img src="reports/figures/02_travel_time_by_hour.png" alt="Box plots of segment travel time by hour of day" width="520">
 
 **Actual versus predicted travel time (XGBoost)**
 
-![Scatter plot of actual versus predicted segment travel time for XGBoost](reports/figures/03_actual_vs_predicted.png)
+<img src="reports/figures/03_actual_vs_predicted.png" alt="Scatter plot of actual versus predicted segment travel time for XGBoost" width="420">
 
 **Feature impact on predictions (XGBoost SHAP summary)**
 
-![SHAP summary plot showing feature contributions to XGBoost travel time predictions](reports/figures/05_shap_summary.png)
+<img src="reports/figures/05_shap_summary.png" alt="SHAP summary plot showing feature contributions to XGBoost travel time predictions" width="520">
 
 ## Workflow
 
