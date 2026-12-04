@@ -14,19 +14,13 @@ These numbers are reported in [`04_classical_ml.ipynb`](notebooks/04_classical_m
 
 ## Figures
 
-The figures below come from the existing XGBoost visualization and SHAP workflow; they do not plot the LightGBM predictions in the table above.
+View the existing plots directly:
 
-**Travel time by hour of day**
+- [Travel time by hour of day](reports/figures/02_travel_time_by_hour.png)
+- [Actual versus predicted travel time (XGBoost)](reports/figures/03_actual_vs_predicted.png)
+- [Feature impact on predictions (XGBoost SHAP summary)](reports/figures/05_shap_summary.png)
 
-<img src="reports/figures/02_travel_time_by_hour.png" alt="Box plots of segment travel time by hour of day" width="520">
-
-**Actual versus predicted travel time (XGBoost)**
-
-<img src="reports/figures/03_actual_vs_predicted.png" alt="Scatter plot of actual versus predicted segment travel time for XGBoost" width="420">
-
-**Feature impact on predictions (XGBoost SHAP summary)**
-
-<img src="reports/figures/05_shap_summary.png" alt="SHAP summary plot showing feature contributions to XGBoost travel time predictions" width="520">
+The prediction and SHAP plots use XGBoost, while the results in the table above are for LightGBM.
 
 ## Workflow
 
